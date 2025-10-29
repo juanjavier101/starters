@@ -1,0 +1,143 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      Character Profile Builder
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content padding>
+  <div class="container">
+    <!-- Character Name Input -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Character Name</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item>
+          <ion-label position="floating">Enter character name</ion-label>
+          <ion-input [(ngModel)]="characterName" placeholder="e.g., John Smith"></ion-input>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Personality Traits Section -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Personality Traits</ion-card-title>
+        <ion-card-subtitle>Adjust each trait from 0 (none) to 5 (maximum)</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <div *ngFor="let trait of personalityTraits" class="trait-item">
+          <div class="trait-header">
+            <ion-label>
+              <h3>{{ trait.name }}</h3>
+              <p>{{ trait.description }}</p>
+            </ion-label>
+            <ion-badge color="primary">{{ trait.value }}</ion-badge>
+          </div>
+          <ion-range
+            [(ngModel)]="trait.value"
+            min="0"
+            max="5"
+            step="0.5"
+            snaps="true"
+            color="primary">
+            <ion-label slot="start">0</ion-label>
+            <ion-label slot="end">5</ion-label>
+          </ion-range>
+          <div class="trait-level">
+            <ion-text color="medium">
+              <small>{{ getTraitLevel(trait.value) }}</small>
+            </ion-text>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Physical Attributes Section -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Physical Attributes</ion-card-title>
+        <ion-card-subtitle>Adjust each attribute from 0 (none) to 5 (maximum)</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <div *ngFor="let attr of physicalAttributes" class="trait-item">
+          <div class="trait-header">
+            <ion-label>
+              <h3>{{ attr.name }}</h3>
+              <p>{{ attr.description }}</p>
+            </ion-label>
+            <ion-badge color="secondary">{{ attr.value }}</ion-badge>
+          </div>
+          <ion-range
+            [(ngModel)]="attr.value"
+            min="0"
+            max="5"
+            step="0.5"
+            snaps="true"
+            color="secondary">
+            <ion-label slot="start">0</ion-label>
+            <ion-label slot="end">5</ion-label>
+          </ion-range>
+          <div class="trait-level">
+            <ion-text color="medium">
+              <small>{{ getTraitLevel(attr.value) }}</small>
+            </ion-text>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <ion-button expand="block" (click)="generateProfile()" [disabled]="!characterName.trim()">
+        <ion-icon slot="start" name="create"></ion-icon>
+        Generate Profile
+      </ion-button>
+      <ion-button expand="block" color="light" (click)="resetProfile()">
+        <ion-icon slot="start" name="refresh"></ion-icon>
+        Reset All
+      </ion-button>
+    </div>
+
+    <!-- Generated Profile Display -->
+    <ion-card *ngIf="showProfile" class="profile-card">
+      <ion-card-header>
+        <ion-card-title>Character Profile: {{ characterName }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="profile-summary">
+          <h3>Profile Summary</h3>
+          <p>{{ getProfileSummary() }}</p>
+        </div>
+
+        <div class="profile-section">
+          <h3>Personality Traits</h3>
+          <ion-list>
+            <ion-item *ngFor="let trait of personalityTraits">
+              <ion-label>
+                <h4>{{ trait.name }}</h4>
+                <p>{{ getTraitLevel(trait.value) }} ({{ trait.value }})</p>
+              </ion-label>
+              <ion-progress-bar [value]="trait.value / 5" color="primary"></ion-progress-bar>
+            </ion-item>
+          </ion-list>
+        </div>
+
+        <div class="profile-section">
+          <h3>Physical Attributes</h3>
+          <ion-list>
+            <ion-item *ngFor="let attr of physicalAttributes">
+              <ion-label>
+                <h4>{{ attr.name }}</h4>
+                <p>{{ getTraitLevel(attr.value) }} ({{ attr.value }})</p>
+              </ion-label>
+              <ion-progress-bar [value]="attr.value / 5" color="secondary"></ion-progress-bar>
+            </ion-item>
+          </ion-list>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
